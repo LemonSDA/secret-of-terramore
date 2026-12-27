@@ -1,0 +1,71 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# nothing by default; every job names what it needs
+permissions: {}
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14.0"
+          architecture: x64
+
+      - name: Install PyInstaller (fixed versions and checksums)
+        run: |
+          python -m pip install --disable-pip-version-check --no-deps --only-binary :all: --require-hashes -r requirements-build.txt
+
+      - name: Build the program and the ZIP file
+        run: python builder/make_exe.py
+
+      # There are no ROMs here, so the build of the game itself cannot run. This only checks that the program starts,
+      # shows its window and refuses files that do not exist.
+      - name: Start the program once
+        shell: pwsh
+        run: |
+          $json = Join-Path $PWD "build/smoke.json"
+          $p = Start-Process "build/dist/Secret of Terramore Builder.exe" -ArgumentList "--test-run", "none1.sfc", "none2.sfc", $json -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill($true); throw "the program did not end" }
+          $r = Get-Content $json -Raw -Encoding utf8 | ConvertFrom-Json
+          $r | Select-Object title, version, labels, result | ConvertTo-Json
+          if ($r.result.key -ne "not_started" -or $r.build_enabled -ne "disabled") { throw "unexpected result" }
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Secret_of_Terramore
+          path: |
+            build/dist/*.zip
+            build/dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+  # A signed record of which commit and which workflow made the files. In the free plan it works for public repositories only.
+  attest:
+    needs: build
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: Secret_of_Terramore
+          path: dist
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*

@@ -1,0 +1,8 @@
+{
+ "soe_sha256": "17c864a76d498feb6479eee8e7d6807b951c66225033228622bb66754baab1db",
+ "tn_sha256": "f331e3941e595cc41e26968c20b6e31563ad19603e5e204d93e3ee2e22344548",
+ "rom_sha256": "b8181995f330a7f47b4a901c1e5645f5376ec093c4398accd74edaba0e54eeb5",
+ "version": "Alpha 0.8.0",
+ "version_line": "Alpha 0.8.0",
+ "release": true
+}

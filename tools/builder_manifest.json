@@ -1,0 +1,286 @@
+{
+  "_comment": "Every ROM region the builder writes from Terranigma-derived data. tools/build.py aborts if one of them is not unchanged (kind 'original': equal to SoE (USA)) or empty (kind 'fill': all $FF) in the intermediate ROM build/evernigma_base.sfc. Addresses are SNES HiROM CPU addresses. Must match src/constants.asm.",
+  "regions": [
+    {
+      "name": "ark_metasprites",
+      "address": "0xF00000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "Terranigma (J) frame records (stand/walk/run/skid/stab/guard/hit: positions, flips, sizes) via tools/tn_extract.py + tools/ark_convert.py; packed records addressed by the patched boy scripts"
+    },
+    {
+      "name": "ark_scripts",
+      "address": "0xF0A000",
+      "length": 24576,
+      "kind": "fill",
+      "origin": "Ark's animation scripts (tools/ark_motion.py): copies of the boy's walk/run scripts with Ark metasprite addresses and the stand shadow; display scripts with Terranigma (J) image cadence (measured); copies of the boy's attack/dodge scripts; fixed slots of 128 bytes"
+    },
+    {
+      "name": "ark_tiles",
+      "address": "0xF10000",
+      "length": 65536,
+      "kind": "fill",
+      "origin": "Terranigma (J) Ark sprite sheet tiles (4bpp) via tools/tn_extract.py; 8x8: 34 bytes (mask 0 + 16 bytes, twice), then 16x16: raw 128 bytes"
+    },
+    {
+      "name": "ark_tiles2",
+      "address": "0xF30000",
+      "length": 65536,
+      "kind": "fill",
+      "origin": "Terranigma (J) Ark sprite sheet tiles (4bpp) via tools/tn_extract.py, the 16x16 tiles (raw 128 bytes) that no longer fit into ark_tiles below its reserve (tools/build.py layout)"
+    },
+    {
+      "name": "ark_scripts2",
+      "address": "0xF20000",
+      "length": 32768,
+      "kind": "fill",
+      "origin": "Ark's animation scripts, second region: copies of the boy's charged attack scripts ($0A62/$0A64) with Ark metasprite addresses and the stand shadow (tools/ark_motion.py); fixed slots of 256 bytes; slot 32: Ark's own FALL_1 script facing down with Ark metasprite addresses (tools/ark_poses.py); slots 33-80 the copies of the boy's attack/dodge/hit/cast scripts"
+    },
+    {
+      "name": "ark_weapon_palettes",
+      "address": "0xF07E00",
+      "length": 512,
+      "kind": "fill",
+      "origin": "a palette per SoE weapon (32 bytes at weapon id / 2): Terranigma (J) Ark OBJ palette 0 colours 1-15 with colour 10 = colour 5 of the spear palette of the Terranigma weapon the SoE weapon stands for (tools/ark_spear.py)"
+    },
+    {
+      "name": "boy_palette_0",
+      "address": "0xD0AD0D",
+      "length": 30,
+      "kind": "original",
+      "origin": "Terranigma (J) Ark OBJ palette 0, colours 1-15"
+    },
+    {
+      "name": "boy_palette_1",
+      "address": "0xD0AD2D",
+      "length": 30,
+      "kind": "original",
+      "origin": "same"
+    },
+    {
+      "name": "boy_palette_2",
+      "address": "0xD0AD4D",
+      "length": 30,
+      "kind": "original",
+      "origin": "same"
+    },
+    {
+      "name": "boy_palette_3",
+      "address": "0xD0AD6D",
+      "length": 30,
+      "kind": "original",
+      "origin": "same"
+    },
+    {
+      "name": "boy_palette_4",
+      "address": "0xD0AD8D",
+      "length": 30,
+      "kind": "original",
+      "origin": "same"
+    },
+    {
+      "name": "boy_palette_5",
+      "address": "0xD0ADAD",
+      "length": 30,
+      "kind": "original",
+      "origin": "same"
+    },
+    {
+      "name": "boy_palette_6",
+      "address": "0xD0ADCD",
+      "length": 30,
+      "kind": "original",
+      "origin": "same"
+    },
+    {
+      "name": "boy_palette_7",
+      "address": "0xD0ADED",
+      "length": 30,
+      "kind": "original",
+      "origin": "same"
+    },
+    {
+      "name": "area_palette_60",
+      "address": "0xD0A82D",
+      "length": 30,
+      "kind": "original",
+      "origin": "Terranigma (J) Ark OBJ palette 0, colours 1-15, mapped per channel as SoE's boy palette $D0:AD6B to $D0:A82B (tools/ark_area_palettes.py)"
+    },
+    {
+      "name": "area_palette_A0",
+      "address": "0xD0A86D",
+      "length": 30,
+      "kind": "original",
+      "origin": "same, $D0:AD6B to $D0:A86B, luminance model (smaller residual)"
+    },
+    {
+      "name": "film_title",
+      "address": "0xF48000",
+      "length": 1024,
+      "kind": "fill",
+      "origin": "the film title's four marquee tiles, SoE (USA) letters of tiles $FF0-$FF4 recombined plus own letters (tools/soe_title.py); no Terranigma data"
+    },
+    {
+      "name": "title_logo",
+      "address": "0xF4A000",
+      "length": 6144,
+      "kind": "fill",
+      "origin": "the title logo's 37 BG tiles, SoE (USA) letters of tiles $16BC-$16F4 set anew as SECRET of TERRAMORE (tools/soe_logo.py; the A and the big T are own work from SoE's V and T), and the sprite tiles of the version line in own letters; no Terranigma data"
+    },
+    {
+      "name": "title_meta",
+      "address": "0xF07800",
+      "length": 256,
+      "kind": "fill",
+      "origin": "SoE (USA)'s two title metasprites ($D0:4066, $D0:40C6) with four more entries each for the version line (tools/soe_logo.py); no Terranigma data"
+    },
+    {
+      "name": "sound_lists",
+      "address": "0xF50000",
+      "length": 65536,
+      "kind": "fill",
+      "origin": "SoE's sound load lists (copied, table records redirected) and Terranigma's jump/stab samples (tools/tn_sfx.py)"
+    },
+    {
+      "name": "sound_group_pointers",
+      "address": "0x819903",
+      "length": 213,
+      "kind": "original",
+      "origin": "SoE's pointer table of the sound groups, rewritten by the builder to the copied lists (tools/tn_sfx.py)"
+    },
+    {
+      "name": "thraxx_music",
+      "address": "0xF60000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of Thraxx' room, thraxx_A (tools/thraxx_music.py): the load list of music $01 (SoE's own records the recipe keeps, Ark's sounds, SoE's singing voice), the header and track bytes laid from Terranigma (J)'s boss theme (music table entry 4), the table entries"
+    },
+    {
+      "name": "ivor_music",
+      "address": "0xF64000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of Ivor Tower, ivor37_A2i (tools/ivor_music.py): the load list of music $34 (SoE's own records the recipe keeps, Ark's sounds, SoE's singing voice and plucked bass), the header and track bytes laid from Terranigma (J)'s castle piece (music table entry 15), the table entries"
+    },
+    {
+      "name": "market_music",
+      "address": "0xF68000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of Nobilia's market, markt37_A3 (tools/area_music.py): the load list of music $14 (SoE's own records the recipe keeps, Ark's sounds, the borrowed instruments as SoE's own ROM bytes), the header and track bytes laid from Terranigma (J)'s town piece (music table entry 9), the table entries"
+    },
+    {
+      "name": "flight_music",
+      "address": "0xF6C000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of the flight with the windwalker, flug41_K8 (tools/area_music.py): the load list of music $0C, the header and track bytes laid from Terranigma (J)'s flying piece (music table entry 17), the table entries"
+    },
+    {
+      "name": "act4_music",
+      "address": "0xF70000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of Omnitopia's Metroplex tunnels, akt437_A3 (tools/area_music.py): the load list of music $1F, the header and track bytes laid from Terranigma (J)'s laboratory piece (music table entry 21), the table entries"
+    },
+    {
+      "name": "volcano_music",
+      "address": "0xF74000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of the volcano rooms, vulkan37_A2 (tools/area_music.py): the load list of music $06, the header and track bytes laid from Terranigma (J)'s Grecliff piece (music table entry 10), the table entries"
+    },
+    {
+      "name": "carltron_p1_music",
+      "address": "0xF78000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of Carltron's fight (room $4A only), gaia_P1_A4 (tools/area_music.py, src/musicload.asm): a load list of group $11 of its own, the header and track bytes laid from Terranigma (J)'s Gaia Stone piece (music table entry 20)"
+    },
+    {
+      "name": "bossrush_music",
+      "address": "0xF7C000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of the boss row after the eight switches, gaia_X2_A1 (tools/area_music.py): the load list of music $44, the header and track bytes laid from Terranigma (J)'s final battle piece (music table entry 19), the table entries"
+    },
+    {
+      "name": "race_music",
+      "address": "0xF80000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of the dog's pig race, rennen43_A1 (tools/area_music.py): the load list of music $41, the header and track bytes laid from Terranigma (J)'s Race in Mushroom piece (music table entry 37), the table entries"
+    },
+    {
+      "name": "desert_music",
+      "address": "0xF84000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of the Desert of Doom and Magmar's room, wueste47_A3w (tools/area_music.py): the load list of music $0A, the header and track bytes laid from Terranigma (J)'s piece of music table entry 18, the table entries; SoE's light wind 84 loaded shorter (key cut) and two borrowed samples in the gap behind SoE's piece (key gap)"
+    },
+    {
+      "name": "jungle_music",
+      "address": "0xF88000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of the jungles of Prehistoria and Omnitopia's lit greenhouse, dschungel46_A1 (tools/area_music.py): the load list of music $08, the header and track bytes laid from Terranigma (J)'s piece of music table entry 7, the table entries. Parked: the region stays empty; music $08 plays SoE's own piece"
+    },
+    {
+      "name": "amerika_music",
+      "address": "0xF8C000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of Ebon Keep's Tinker's room and fire pit, t43_amerika_C1_70 (tools/area_music.py): the load list of music $37, the header and track bytes laid from Terranigma (J)'s piece of music table entry 43, the courses block, the table entries"
+    },
+    {
+      "name": "schiff_music",
+      "address": "0xF90000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of Crustacia's beach and the pirate ship inside, t14_schiff_C3_70 (tools/area_music.py): the load list of music $13, the header and track bytes laid from Terranigma (J)'s piece of music table entry 14, the courses block, the table entries"
+    },
+    {
+      "name": "akkordeon_music",
+      "address": "0xF94000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of Ivor Tower's west square with the trailers and the trailers inside, t26_akkordeon_C2_70 (tools/area_music.py): the load list of music $3B, the header and track bytes laid from Terranigma (J)'s piece of music table entry 26, the courses block, the table entries"
+    },
+    {
+      "name": "schlafen_music",
+      "address": "0xF98000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the jingle of a night at an inn, t22_schlafen_C2_70 (tools/area_music.py): the load list of music $1A, the header and track bytes laid from Terranigma (J)'s piece of music table entry 22, the courses block, the table entries"
+    },
+    {
+      "name": "horace_music",
+      "address": "0xF9C000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of Horace's camp, t47_camp_I2_71 (tools/area_music.py, tools/music_sections.py): the load list of music $0F, the header and the bytes of the three lead tracks laid from SoE's own camp piece and from Terranigma (J)'s piece of music table entry 47, the table entries"
+    },
+    {
+      "name": "amazonas_music",
+      "address": "0xFA0000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the music of Bugmuck ($67, $16, $17), t12_amazonas_F2_73 (tools/area_music.py): the load list of music $09, the header and track bytes laid from Terranigma (J)'s piece of music table entry 12, the courses block, the table entries"
+    },
+    {
+      "name": "fund_music",
+      "address": "0xFA4000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "the fanfare for a find (music $3C, 31 script sites on 21 maps), t51_fund_G4_74 (tools/area_music.py): the load list of music $3C, the header and track bytes laid from Terranigma (J)'s piece of music table entry 51, the courses block, the table entries"
+    },
+    {
+      "name": "lonelyhalls_music",
+      "address": "0xFA8000",
+      "length": 16384,
+      "kind": "fill",
+      "origin": "Ivor Tower's east part (music $3E, maps $70, $71, $72), lonely_halls_V5b_75 (tools/area_music.py, way N): the load list of music $3E, the header and the track code assembled from the recipe's numbers, the table entries"
+    }
+  ],
+  "tile_id_rule": "each Ark animation uses the tile ids of the boy animation it replaces (8x8 ids: table $D8:0000, 16x16 ids: table $EC:0000), computed by tools/soe_boy_anims.py from the SoE ROM; ids also used by boy animations that are not replaced are excluded. The ids of a build are written to build/gen/ark_ids.json."
+}

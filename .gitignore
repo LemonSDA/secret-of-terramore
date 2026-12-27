@@ -1,0 +1,18 @@
+# ROMs, save files and savestates never belong in here
+*.sfc
+*.smc
+*.swc
+*.fig
+*.srm
+*.mss
+*.zip
+
+# results and tools of a build
+/build/
+/build[0-9]*/
+/dist/
+/.venv/
+__pycache__/
+*.pyc
+*.spec
+builder-log.txt
